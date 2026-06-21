@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Security Logs - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold mb-0"><i class="fas fa-shield-alt me-2"></i>Security Audit Logs</h3>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i>Back
+                    </a>
+                </div>
+
+                {% if logs %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>IP Address</th>
+                                    <th>User Agent</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in logs %}
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if log['status'] == 'success' else 'danger' if log['status'] == 'failed' else 'warning' }}">
+                                                {{ log['status']|title }}
+                                            </span>
+                                        </td>
+                                        <td><code>{{ log['ip_address'] }}</code></td>
+                                        <td><small>{{ log['user_agent'][:60] }}...</small></td>
+                                        <td><small>{{ log['timestamp'] }}</small></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No security logs found</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

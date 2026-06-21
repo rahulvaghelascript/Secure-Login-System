@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Home - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75">
+    <div class="col-lg-8 text-center">
+        <div class="mb-4">
+            <i class="fas fa-shield-alt fa-5x text-primary mb-3"></i>
+            <h1 class="display-4 fw-bold mb-3">Secure Login System</h1>
+            <p class="lead text-muted">Production-ready authentication with Argon2 hashing, rate limiting, and 2FA</p>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <div class="feature-icon bg-primary bg-opacity-10 text-primary mx-auto">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h5 class="fw-bold">Argon2 Hashing</h5>
+                    <p class="text-muted mb-0">Winner of the Password Hashing Competition. Memory-hard and resistant to GPU attacks.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <div class="feature-icon bg-success bg-opacity-10 text-success mx-auto">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h5 class="fw-bold">SQL Injection Safe</h5>
+                    <p class="text-muted mb-0">Parameterized queries prevent injection attacks. Input validation on all forms.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <div class="feature-icon bg-warning bg-opacity-10 text-warning mx-auto">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h5 class="fw-bold">2FA Support</h5>
+                    <p class="text-muted mb-0">Time-based One-Time Passwords (TOTP) compatible with Google Authenticator.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            {% if not session.get('user_id') %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-user-plus me-2"></i>Get Started
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </a>
+            {% else %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
